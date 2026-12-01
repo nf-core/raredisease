@@ -25,6 +25,7 @@ workflow CALL_SNV_SENTIEON {
         ch_genome_fasta    // channel: [mandatory] [ val(meta), path(fasta) ]
         ch_ml_model        // channel: [mandatory] [ val(meta), path(model) ]
         ch_pcr_indel_model // channel: [optional] [ val(sentieon_dnascope_pcr_indel_model) ]
+        val_skip_ml_rescue // boolean: skip ML-based rescue of 0/0 calls before GVCFtyper
 
     main:
         // Combine bam and intervals
@@ -54,7 +55,7 @@ workflow CALL_SNV_SENTIEON {
         ch_ml_rescue_in = SENTIEON_DNAMODELAPPLY.out.vcf
             .join(SENTIEON_DNAMODELAPPLY.out.tbi, failOnMismatch:true, failOnDuplicate:true)
 
-        if (params.skip_ml_rescue) {
+        if (val_skip_ml_rescue) {
             ch_gvcf_for_typer = ch_ml_rescue_in
         } else {
             // Rescue 0/0 calls where P(0/0) = FORMAT/ML[0] <= params.ml_prob_threshold, by setting GT

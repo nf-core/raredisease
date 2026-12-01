@@ -22,6 +22,7 @@ workflow CALL_SNV {
         ch_pcr_indel_model            // channel: [optional] [ val(sentieon_dnascope_pcr_indel_model) ]
         ch_snv_call_region            // channel: [optional] [ val(meta), path(bed) ]
         val_analysis_type             // string:  'wgs', 'wes', or 'mito'
+        val_skip_ml_rescue            // boolean: skip ML-based rescue of 0/0 calls (sentieon only)
         val_variant_caller            // string:  'deepvariant' or 'sentieon'
 
     main:
@@ -65,6 +66,7 @@ workflow CALL_SNV {
                 ch_genome_fasta,
                 ch_ml_model,
                 ch_pcr_indel_model,
+                val_skip_ml_rescue,
             )
             ch_sentieon_vcf  = CALL_SNV_SENTIEON.out.vcf
             ch_sentieon_tbi  = CALL_SNV_SENTIEON.out.tabix

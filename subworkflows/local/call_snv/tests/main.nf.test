@@ -38,14 +38,15 @@ nextflow_workflow {
                 input[7]  = channel.of([[id:'genome'], file(params.reference_sliced + '/minimal_reference.fasta.fai', checkIfExists: true)]).collect()
                 input[8] = channel.of([
                     [ id:'glnexus_config'],
-                    file('../../../assets/glnexus_config_dp1.yml')
+                    file('${baseDir}/assets/glnexus_config_dp1.yml', checkIfExists: true)
                 ])
                 input[9]  = channel.of([[id:'model'], []])
                 input[10] = channel.of([[id:'par'], []]).collect()
                 input[11] = channel.of([[id:'model'], []])
                 input[12] = channel.of([[id:'region'], []])
                 input[13] = 'wgs'
-                input[14] = 'deepvariant'
+                input[14] = false
+                input[15] = 'deepvariant'
                 """
             }
         }
@@ -89,14 +90,15 @@ nextflow_workflow {
                 input[7]  = channel.of([[id:'genome'], file(params.reference_sliced + '/minimal_reference.fasta.fai', checkIfExists: true)]).collect()
                 input[8] = channel.of([
                     [ id:'glnexus_config'],
-                    file('../../../assets/glnexus_config_dp1.yml')
+                    file('${baseDir}/assets/glnexus_config_dp1.yml', checkIfExists: true)
                 ])
                 input[9] = channel.of([[id:'model'], []])
                 input[10] = channel.of([[id:'par'], []]).collect()
                 input[11] = channel.of([[id:'model'], []])
                 input[12] = channel.of([[id:'region'], []])
                 input[13] = 'wgs'
-                input[14] = 'deepvariant'
+                input[14] = false
+                input[15] = 'deepvariant'
                 """
             }
         }

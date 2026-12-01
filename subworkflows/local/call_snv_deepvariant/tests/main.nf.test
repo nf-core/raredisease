@@ -38,7 +38,7 @@ nextflow_workflow {
                 input[5] = channel.of([id:'genome'], file(params.reference_sliced + '/minimal_reference.fasta', checkIfExists: true)).collect()
                 input[6] = channel.of([
                     [ id:'glnexus_config'],
-                    file('../../../assets/glnexus_config_dp1.yml')
+                    file('${baseDir}/assets/glnexus_config_dp1.yml', checkIfExists: true)
                 ])
                 input[7] = channel.of([[id:'par'], []]).collect()
                 input[8] = channel.of([[id:'region'], []])
@@ -84,7 +84,7 @@ nextflow_workflow {
                 input[5] = channel.of([id:'genome'], file(params.reference_sliced + '/minimal_reference.fasta', checkIfExists: true)).collect()
                 input[6] = channel.of([
                     [ id:'glnexus_config'],
-                    file('../../../assets/glnexus_config_dp1.yml')
+                    file('${baseDir}/assets/glnexus_config_dp1.yml', checkIfExists: true)
                 ])
                 input[7] = channel.of([[id:'par'], []]).collect()
                 input[8] = channel.of([[id:'region'], []])
