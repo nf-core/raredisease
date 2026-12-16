@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Changed`
 
+- **Breaking:** Sentieon SNV calling now joint genotypes each case with the `sentieon/gvcftyper` module, instead of calling each sample separately and merging the calls with `bcftools merge`. DNAscope emits a gVCF per sample and DNAModelApply applies the ML model to each gVCF. GVCFtyper then genotypes the gVCFs per case, and the `ML_FAIL`/`PASS` filters run on the joint VCF. Sentieon SNV calls will differ after upgrading, hom-ref genotypes are now reported instead of missing genotypes at sites that are variant in only some samples [PR #1074](https://github.com/nf-core/raredisease/pull/1074)
+
 ### `Fixed`
 
 ### Parameters
@@ -84,7 +86,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Changed`
 
-- **Breaking:** Sentieon SNV calling now joint genotypes each case with the `sentieon/gvcftyper` module, instead of calling each sample separately and merging the calls with `bcftools merge`. DNAscope emits a gVCF per sample and DNAModelApply applies the ML model to each gVCF. GVCFtyper then genotypes the gVCFs per case, and the `ML_FAIL`/`PASS` filters run on the joint VCF. Sentieon SNV calls will differ after upgrading, hom-ref genotypes are now reported instead of missing genotypes at sites that are variant in only some samples
 - **Breaking:** Lower the default Sentieon `ML_FAIL` cutoff (now `--ml_prob_threshold`) from the previous hardcoded `0.95` to `0.70`; Sentieon SNV calls will differ after upgrading even without setting the new parameter [issue #822](https://github.com/nf-core/raredisease/issues/822) [PR #1039](https://github.com/nf-core/raredisease/pull/1039)
 - Rename `--manta_call_regions`/`--manta_call_regions_tbi` to `--sv_call_region`/`--sv_call_region_tbi` for naming consistency with `--snv_call_region`; behavior is unchanged, and it is currently only consumed by Manta (TIDDIT and CNVnator do not support region-restricted calling) [issue #740](https://github.com/nf-core/raredisease/issues/740) [PR #1028](https://github.com/nf-core/raredisease/pull/1028)
 - Replace `--call_interval` (Sentieon-only) with `--snv_call_region`, which restricts SNV calling to a given region for both DeepVariant and Sentieon and falls back to the padded `--target_bed` as processed by the pipeline (not the raw file) when not set and `analysis_type` is `wes`; for `wgs`, `target_bed` is not used as a calling restriction, since it may be set purely for QC/contamination purposes [issue #740](https://github.com/nf-core/raredisease/issues/740) [PR #1028](https://github.com/nf-core/raredisease/pull/1028)
