@@ -324,7 +324,7 @@ The pipeline performs variant calling using [Sentieon DNAscope](https://support.
 
 DNAscope produces a gVCF for each sample, and the DNAscope machine learning model is applied to each gVCF with DNAModelApply. The gVCFs from all samples in a case are then joint genotyped together with [Sentieon GVCFtyper](https://support.sentieon.com/manual/usages/general/#gvcftyper-algorithm), following the [DNAscope ML application note](https://support.sentieon.com/appnotes/dnascope_ml/).
 
-Variants are filtered on the ML model's `INFO/ML_PROB` score: those with a value less than or equal to the threshold are tagged `ML_FAIL` and removed. The threshold defaults to `0.70` and can be adjusted with `--ml_prob_threshold`.
+DNAModelApply sets a sample's genotype to 0/0 when the model's hom-ref probability (`FORMAT/ML[0]`) is the most likely. Before joint genotyping, biallelic 0/0 calls with `FORMAT/ML[0]` less than or equal to `--ml_prob_threshold` (default `0.70`) are rescued to the most likely non-reference genotype; set `--skip_ml_rescue` to disable this. Sites where all samples end up 0/0 are not emitted by GVCFtyper, and only calls with QUAL ≥ 30 are emitted, so no separate filtering step is applied.
 
 As with DeepVariant, the resulting calls are normalized with `bcftools norm`; `--normalize_multiallelics` (default `true`) controls whether multiallelic sites are additionally decomposed into biallelic records.
 
