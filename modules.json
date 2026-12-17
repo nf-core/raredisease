@@ -486,6 +486,11 @@
                         "git_sha": "d9c84ed4564744313bb586928885ebf05f40ad98",
                         "installed_by": ["modules"]
                     },
+                    "sentieon/gvcftyper": {
+                        "branch": "master",
+                        "git_sha": "a3d63ca5b21514399729eefa76a75fa692df5820",
+                        "installed_by": ["modules"]
+                    },
                     "sentieon/readwriter": {
                         "branch": "master",
                         "git_sha": "d9c84ed4564744313bb586928885ebf05f40ad98",

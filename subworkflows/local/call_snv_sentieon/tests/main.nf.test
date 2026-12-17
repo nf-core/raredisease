@@ -9,15 +9,15 @@ nextflow_workflow {
 
     tag "sentieon/dnascope"
     tag "sentieon/dnamodelapply"
-    tag "bcftools/merge"
+    tag "sentieon/gvcftyper"
     tag "bcftools/norm"
-    tag "bcftools/filter"
+    tag "bcftools/pluginsetgt"
     tag "bcftools/annotate"
     tag "add_varcallername_to_bed"
 
     config "./nextflow.config"
 
-    test("CALL_SNV_SENTIEON - two samples (merge), minimal dataset") {
+    test("CALL_SNV_SENTIEON - two samples (joint genotyping), minimal dataset") {
 
         when {
             params {
@@ -39,14 +39,56 @@ nextflow_workflow {
                 )
                 input[1] = channel.of([[id:'interval'], []])
                 input[2] = channel.of([id:'amusingmarmoset'])
-                input[3] = channel.of([[id:'genome'], []])
-                input[4] = channel.of([[id:'genome'], []])
+                input[3] = channel.value([[id:'genome'], []])
+                input[4] = channel.value([[id:'genome'], []])
                 input[5] = channel.of(file('https://raw.githubusercontent.com/nf-core/raredisease/refs/heads/master/assets/foundin.hdr', checkIfExists: true)).collect()
                 input[6] = channel.of(file(params.subworkflow_fixtures + '/minimal_reference_chrom.sizes', checkIfExists: true)).collect()
                 input[7] = channel.of([[id:'genome'], file(params.reference_sliced + '/minimal_reference.fasta.fai', checkIfExists: true)]).collect()
                 input[8] = channel.of([[id:'genome'], file(params.reference_sliced + '/minimal_reference.fasta', checkIfExists: true)]).collect()
                 input[9] = channel.of([[id:'model'], file('https://s3.amazonaws.com/sentieon-release/other/SentieonDNAscopeModel1.1.model', checkIfExists: true)]).collect()
                 input[10] = channel.value([])
+                input[11] = false
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(
+                    path(workflow.out.vcf[0][1]).vcf.variantsMD5,
+                    workflow.out.tabix.collect { meta, tbi -> file(tbi).name }
+                ).match() }
+            )
+        }
+    }
+
+    test("CALL_SNV_SENTIEON - singleton (joint genotyping), minimal dataset") {
+
+        when {
+            params {
+                ml_prob_threshold = 0.99
+            }
+            workflow {
+                """
+                input[0] = channel.of(
+                    [
+                        ${TestData.sample('ACC13778A2')},
+                        file(params.alignment + '/ACC13778A2_sorted_md.bam', checkIfExists: true),
+                        file(params.alignment + '/ACC13778A2_sorted_md.bam.bai', checkIfExists: true)
+                    ]
+                )
+                input[1] = channel.of([[id:'interval'], []])
+                input[2] = channel.of([id:'amusingmarmoset'])
+                input[3] = channel.value([[id:'genome'], []])
+                input[4] = channel.value([[id:'genome'], []])
+                input[5] = channel.of(file('https://raw.githubusercontent.com/nf-core/raredisease/refs/heads/master/assets/foundin.hdr', checkIfExists: true)).collect()
+                input[6] = channel.of(file(params.subworkflow_fixtures + '/minimal_reference_chrom.sizes', checkIfExists: true)).collect()
+                input[7] = channel.of([[id:'genome'], file(params.reference_sliced + '/minimal_reference.fasta.fai', checkIfExists: true)]).collect()
+                input[8] = channel.of([[id:'genome'], file(params.reference_sliced + '/minimal_reference.fasta', checkIfExists: true)]).collect()
+                input[9] = channel.of([[id:'model'], file('https://s3.amazonaws.com/sentieon-release/other/SentieonDNAscopeModel1.1.model', checkIfExists: true)]).collect()
+                input[10] = channel.value([])
+                input[11] = false
                 """
             }
         }
@@ -85,14 +127,15 @@ nextflow_workflow {
                 )
                 input[1] = channel.of([[id:'interval'], []])
                 input[2] = channel.of([id:'amusingmarmoset'])
-                input[3] = channel.of([[id:'genome'], []])
-                input[4] = channel.of([[id:'genome'], []])
+                input[3] = channel.value([[id:'genome'], []])
+                input[4] = channel.value([[id:'genome'], []])
                 input[5] = channel.of(file('https://raw.githubusercontent.com/nf-core/raredisease/refs/heads/master/assets/foundin.hdr', checkIfExists: true)).collect()
                 input[6] = channel.of(file(params.subworkflow_fixtures + '/minimal_reference_chrom.sizes', checkIfExists: true)).collect()
                 input[7] = channel.of([[id:'genome'], file(params.reference_sliced + '/minimal_reference.fasta.fai', checkIfExists: true)]).collect()
                 input[8] = channel.of([[id:'genome'], file(params.reference_sliced + '/minimal_reference.fasta', checkIfExists: true)]).collect()
                 input[9] = channel.of([[id:'model'], file('https://s3.amazonaws.com/sentieon-release/other/SentieonDNAscopeModel1.1.model', checkIfExists: true)]).collect()
                 input[10] = channel.value([])
+                input[11] = false
                 """
             }
         }
@@ -122,14 +165,15 @@ nextflow_workflow {
                 ])
                 input[1] = channel.of([[id:'interval'], []])
                 input[2] = channel.of([id:'amusingmarmoset'])
-                input[3] = channel.of([[id:'genome'], []])
-                input[4] = channel.of([[id:'genome'], []])
+                input[3] = channel.value([[id:'genome'], []])
+                input[4] = channel.value([[id:'genome'], []])
                 input[5] = channel.of(file('https://raw.githubusercontent.com/nf-core/raredisease/refs/heads/master/assets/foundin.hdr', checkIfExists: true)).collect()
                 input[6] = channel.of(file(params.subworkflow_fixtures + '/minimal_reference_chrom.sizes', checkIfExists: true)).collect()
                 input[7] = channel.of([[id:'genome'], file(params.reference_sliced + '/minimal_reference.fasta.fai', checkIfExists: true)]).collect()
                 input[8] = channel.of([[id:'genome'], file(params.reference_sliced + '/minimal_reference.fasta', checkIfExists: true)]).collect()
-                input[9] = channel.of([[id:'model'], []])
+                input[9] = channel.value([[id:'model'], []])
                 input[10] = channel.value([])
+                input[11] = false
                 """
             }
         }
@@ -142,7 +186,7 @@ nextflow_workflow {
         }
     }
 
-    test("CALL_SNV_SENTIEON - two samples (merge), stub") {
+    test("CALL_SNV_SENTIEON - two samples (joint genotyping), stub") {
 
         options "-stub"
 
@@ -163,14 +207,57 @@ nextflow_workflow {
                 )
                 input[1] = channel.of([[id:'interval'], []])
                 input[2] = channel.of([id:'amusingmarmoset'])
-                input[3] = channel.of([[id:'genome'], []])
-                input[4] = channel.of([[id:'genome'], []])
+                input[3] = channel.value([[id:'genome'], []])
+                input[4] = channel.value([[id:'genome'], []])
                 input[5] = channel.of(file('https://raw.githubusercontent.com/nf-core/raredisease/refs/heads/master/assets/foundin.hdr', checkIfExists: true)).collect()
                 input[6] = channel.of(file(params.subworkflow_fixtures + '/minimal_reference_chrom.sizes', checkIfExists: true)).collect()
                 input[7] = channel.of([[id:'genome'], file(params.reference_sliced + '/minimal_reference.fasta.fai', checkIfExists: true)]).collect()
                 input[8] = channel.of([[id:'genome'], file(params.reference_sliced + '/minimal_reference.fasta', checkIfExists: true)]).collect()
-                input[9] = channel.of([[id:'model'], []])
+                input[9] = channel.value([[id:'model'], []])
                 input[10] = channel.value([])
+                input[11] = false
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+
+    test("CALL_SNV_SENTIEON - two samples (joint genotyping), skip_ml_rescue, stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of(
+                    [
+                        ${TestData.sample('ACC13778A2')},
+                        file(params.alignment + '/ACC13778A2_sorted_md.bam', checkIfExists: true),
+                        file(params.alignment + '/ACC13778A2_sorted_md.bam.bai', checkIfExists: true)
+                    ],
+                    [
+                        ${TestData.sample('ACC13778A3')},
+                        file(params.alignment + '/ACC13778A3_sorted_md.bam', checkIfExists: true),
+                        file(params.alignment + '/ACC13778A3_sorted_md.bam.bai', checkIfExists: true)
+                    ]
+                )
+                input[1] = channel.of([[id:'interval'], []])
+                input[2] = channel.of([id:'amusingmarmoset'])
+                input[3] = channel.value([[id:'genome'], []])
+                input[4] = channel.value([[id:'genome'], []])
+                input[5] = channel.of(file('https://raw.githubusercontent.com/nf-core/raredisease/refs/heads/master/assets/foundin.hdr', checkIfExists: true)).collect()
+                input[6] = channel.of(file(params.subworkflow_fixtures + '/minimal_reference_chrom.sizes', checkIfExists: true)).collect()
+                input[7] = channel.of([[id:'genome'], file(params.reference_sliced + '/minimal_reference.fasta.fai', checkIfExists: true)]).collect()
+                input[8] = channel.of([[id:'genome'], file(params.reference_sliced + '/minimal_reference.fasta', checkIfExists: true)]).collect()
+                input[9] = channel.value([[id:'model'], []])
+                input[10] = channel.value([])
+                input[11] = true
                 """
             }
         }

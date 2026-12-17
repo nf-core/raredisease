@@ -132,6 +132,7 @@ workflow NFCORE_RAREDISEASE {
     val_score_config_sv
     val_sentieon_dnascope_pcr_indel_model
     val_sequence_dictionary
+    val_skip_ml_rescue
     val_skip_tools
     val_skip_subworkflows
     val_snv_call_region
@@ -593,6 +594,7 @@ workflow NFCORE_RAREDISEASE {
         val_run_vcfanno_db_sanity_check,
         val_save_all_mapped_as_cram,
         val_save_noalt_mapped_as_cram,
+        val_skip_ml_rescue,
         val_somalier_sites_vcf,
         val_sv_size_threshold,
         val_svdb_query_bedpedbs,
@@ -854,6 +856,7 @@ workflow {
         params.score_config_sv,
         params.sentieon_dnascope_pcr_indel_model,
         params.sequence_dictionary,
+        params.skip_ml_rescue,
         params.skip_tools,
         params.skip_subworkflows,
         params.snv_call_region,

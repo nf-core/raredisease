@@ -7,17 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Added`
 
+- Add `--skip_ml_rescue` to turn off the rescue of hom-ref calls in the Sentieon DNAModelApply gVCFs before joint genotyping (default `false`) [PR #1074](https://github.com/nf-core/raredisease/pull/1074)
+
 ### `Removed`
 
 ### `Changed`
+
+- **Breaking:** Sentieon SNV calling now joint genotypes each case with the `sentieon/gvcftyper` module, instead of calling each sample separately and merging the calls with `bcftools merge`. DNAscope emits a gVCF per sample and DNAModelApply applies the ML model to each gVCF. GVCFtyper then genotypes the gVCFs per case. The ML model now updates genotypes in the per-sample gVCFs instead of filtering, so the `ML_FAIL` filter and the `INFO/ML_PROB` field are no longer present in the Sentieon SNV VCF, and the separate PASS-only filtering step has been removed (GVCFtyper only emits calls with QUAL ≥ 30). Sentieon SNV calls will differ after upgrading, hom-ref genotypes are now reported instead of missing genotypes at sites that are variant in only some samples [PR #1074](https://github.com/nf-core/raredisease/pull/1074)
+- **Breaking:** `--ml_prob_threshold` now applies to `FORMAT/ML[0]` (the ML model's hom-ref probability) in the per-sample gVCFs instead of `INFO/ML_PROB`: biallelic 0/0 calls with `FORMAT/ML[0]` ≤ the threshold are rescued to the most likely non-reference genotype before joint genotyping the effect matches the previous filter. Multiallelic records are not rescued [PR #1074](https://github.com/nf-core/raredisease/pull/1074)
 
 ### `Fixed`
 
 ### Parameters
 
-| Old parameter | New parameter |
-| ------------- | ------------- |
-|               |               |
+| Old parameter | New parameter  |
+| ------------- | -------------- |
+|               | skip_ml_rescue |
 
 ### Tool updates
 

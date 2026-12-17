@@ -1,18 +1,31 @@
 {
-    "CALL_SNV_SENTIEON - normalize_multiallelics": {
+    "CALL_SNV_SENTIEON - singleton (joint genotyping), minimal dataset": {
         "content": [
-            "b746fb1a6cacd9e04ab9311ce46cd4a7",
+            "7409122901294fb4e08e3d42f9c2106a",
             [
                 "amusingmarmoset_split_rmdup_info.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-10-07T21:25:49.338424658",
+        "timestamp": "2026-12-14T10:44:06.975852101",
         "meta": {
-            "nf-test": "0.9.4",
+            "nf-test": "0.9.5",
             "nextflow": "25.10.4"
         }
     },
-    "CALL_SNV_SENTIEON - two samples (merge), stub": {
+    "CALL_SNV_SENTIEON - normalize_multiallelics": {
+        "content": [
+            "9cf7ec095a4a74083ca14d40a2a8fce4",
+            [
+                "amusingmarmoset_split_rmdup_info.vcf.gz.tbi"
+            ]
+        ],
+        "timestamp": "2026-12-14T10:45:07.077006351",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "CALL_SNV_SENTIEON - two samples (joint genotyping), skip_ml_rescue, stub": {
         "content": [
             {
                 "0": [
@@ -30,7 +43,23 @@
                             "maternal": 0,
                             "case_id": "amusingmarmoset"
                         },
-                        "ACC13778A2_dnascope.g.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        "ACC13778A2_dnamodelapply.g.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ],
+                    [
+                        {
+                            "id": "ACC13778A3",
+                            "sample": "ACC13778A3",
+                            "single_end": false,
+                            "num_lanes": 1,
+                            "read_group": "'@RG\\tID:ACC13778A3\\tPL:illumina\\tSM:ACC13778A3'",
+                            "lane": 1,
+                            "sex": 1,
+                            "phenotype": 1,
+                            "paternal": 0,
+                            "maternal": 0,
+                            "case_id": "amusingmarmoset"
+                        },
+                        "ACC13778A3_dnamodelapply.g.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "1": [
@@ -48,7 +77,23 @@
                             "maternal": 0,
                             "case_id": "amusingmarmoset"
                         },
-                        "ACC13778A2_dnascope.g.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "ACC13778A2_dnamodelapply.g.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "ACC13778A3",
+                            "sample": "ACC13778A3",
+                            "single_end": false,
+                            "num_lanes": 1,
+                            "read_group": "'@RG\\tID:ACC13778A3\\tPL:illumina\\tSM:ACC13778A3'",
+                            "lane": 1,
+                            "sex": 1,
+                            "phenotype": 1,
+                            "paternal": 0,
+                            "maternal": 0,
+                            "case_id": "amusingmarmoset"
+                        },
+                        "ACC13778A3_dnamodelapply.g.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "2": [
@@ -82,7 +127,23 @@
                             "maternal": 0,
                             "case_id": "amusingmarmoset"
                         },
-                        "ACC13778A2_dnascope.g.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        "ACC13778A2_dnamodelapply.g.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ],
+                    [
+                        {
+                            "id": "ACC13778A3",
+                            "sample": "ACC13778A3",
+                            "single_end": false,
+                            "num_lanes": 1,
+                            "read_group": "'@RG\\tID:ACC13778A3\\tPL:illumina\\tSM:ACC13778A3'",
+                            "lane": 1,
+                            "sex": 1,
+                            "phenotype": 1,
+                            "paternal": 0,
+                            "maternal": 0,
+                            "case_id": "amusingmarmoset"
+                        },
+                        "ACC13778A3_dnamodelapply.g.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "gvcf_tbi": [
@@ -100,7 +161,23 @@
                             "maternal": 0,
                             "case_id": "amusingmarmoset"
                         },
-                        "ACC13778A2_dnascope.g.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "ACC13778A2_dnamodelapply.g.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "ACC13778A3",
+                            "sample": "ACC13778A3",
+                            "single_end": false,
+                            "num_lanes": 1,
+                            "read_group": "'@RG\\tID:ACC13778A3\\tPL:illumina\\tSM:ACC13778A3'",
+                            "lane": 1,
+                            "sex": 1,
+                            "phenotype": 1,
+                            "paternal": 0,
+                            "maternal": 0,
+                            "case_id": "amusingmarmoset"
+                        },
+                        "ACC13778A3_dnamodelapply.g.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "tabix": [
@@ -121,22 +198,201 @@
                 ]
             }
         ],
-        "timestamp": "2026-08-24T09:44:58.418928868",
+        "timestamp": "2026-12-14T10:46:47.964669726",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "25.10.4"
         }
     },
-    "CALL_SNV_SENTIEON - two samples (merge), minimal dataset": {
+    "CALL_SNV_SENTIEON - two samples (joint genotyping), minimal dataset": {
         "content": [
-            "940f8c07a50e621c1aa57b199e34d29a",
+            "d98eae9086fea5ceeb1926ef5263199a",
             [
                 "amusingmarmoset_split_rmdup_info.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-10-02T17:18:12.768213553",
+        "timestamp": "2026-12-14T10:43:06.109577594",
         "meta": {
-            "nf-test": "0.9.4",
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "CALL_SNV_SENTIEON - two samples (joint genotyping), stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "ACC13778A2",
+                            "sample": "ACC13778A2",
+                            "single_end": false,
+                            "num_lanes": 1,
+                            "read_group": "'@RG\\tID:ACC13778A2\\tPL:illumina\\tSM:ACC13778A2'",
+                            "lane": 1,
+                            "sex": 2,
+                            "phenotype": 1,
+                            "paternal": 0,
+                            "maternal": 0,
+                            "case_id": "amusingmarmoset"
+                        },
+                        "ACC13778A2_dnamodelapply.g.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ],
+                    [
+                        {
+                            "id": "ACC13778A3",
+                            "sample": "ACC13778A3",
+                            "single_end": false,
+                            "num_lanes": 1,
+                            "read_group": "'@RG\\tID:ACC13778A3\\tPL:illumina\\tSM:ACC13778A3'",
+                            "lane": 1,
+                            "sex": 1,
+                            "phenotype": 1,
+                            "paternal": 0,
+                            "maternal": 0,
+                            "case_id": "amusingmarmoset"
+                        },
+                        "ACC13778A3_dnamodelapply.g.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "ACC13778A2",
+                            "sample": "ACC13778A2",
+                            "single_end": false,
+                            "num_lanes": 1,
+                            "read_group": "'@RG\\tID:ACC13778A2\\tPL:illumina\\tSM:ACC13778A2'",
+                            "lane": 1,
+                            "sex": 2,
+                            "phenotype": 1,
+                            "paternal": 0,
+                            "maternal": 0,
+                            "case_id": "amusingmarmoset"
+                        },
+                        "ACC13778A2_dnamodelapply.g.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "ACC13778A3",
+                            "sample": "ACC13778A3",
+                            "single_end": false,
+                            "num_lanes": 1,
+                            "read_group": "'@RG\\tID:ACC13778A3\\tPL:illumina\\tSM:ACC13778A3'",
+                            "lane": 1,
+                            "sex": 1,
+                            "phenotype": 1,
+                            "paternal": 0,
+                            "maternal": 0,
+                            "case_id": "amusingmarmoset"
+                        },
+                        "ACC13778A3_dnamodelapply.g.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "amusingmarmoset"
+                        },
+                        "amusingmarmoset_split_rmdup_info.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "amusingmarmoset"
+                        },
+                        "amusingmarmoset_split_rmdup_info.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "gvcf": [
+                    [
+                        {
+                            "id": "ACC13778A2",
+                            "sample": "ACC13778A2",
+                            "single_end": false,
+                            "num_lanes": 1,
+                            "read_group": "'@RG\\tID:ACC13778A2\\tPL:illumina\\tSM:ACC13778A2'",
+                            "lane": 1,
+                            "sex": 2,
+                            "phenotype": 1,
+                            "paternal": 0,
+                            "maternal": 0,
+                            "case_id": "amusingmarmoset"
+                        },
+                        "ACC13778A2_dnamodelapply.g.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ],
+                    [
+                        {
+                            "id": "ACC13778A3",
+                            "sample": "ACC13778A3",
+                            "single_end": false,
+                            "num_lanes": 1,
+                            "read_group": "'@RG\\tID:ACC13778A3\\tPL:illumina\\tSM:ACC13778A3'",
+                            "lane": 1,
+                            "sex": 1,
+                            "phenotype": 1,
+                            "paternal": 0,
+                            "maternal": 0,
+                            "case_id": "amusingmarmoset"
+                        },
+                        "ACC13778A3_dnamodelapply.g.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "gvcf_tbi": [
+                    [
+                        {
+                            "id": "ACC13778A2",
+                            "sample": "ACC13778A2",
+                            "single_end": false,
+                            "num_lanes": 1,
+                            "read_group": "'@RG\\tID:ACC13778A2\\tPL:illumina\\tSM:ACC13778A2'",
+                            "lane": 1,
+                            "sex": 2,
+                            "phenotype": 1,
+                            "paternal": 0,
+                            "maternal": 0,
+                            "case_id": "amusingmarmoset"
+                        },
+                        "ACC13778A2_dnamodelapply.g.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "ACC13778A3",
+                            "sample": "ACC13778A3",
+                            "single_end": false,
+                            "num_lanes": 1,
+                            "read_group": "'@RG\\tID:ACC13778A3\\tPL:illumina\\tSM:ACC13778A3'",
+                            "lane": 1,
+                            "sex": 1,
+                            "phenotype": 1,
+                            "paternal": 0,
+                            "maternal": 0,
+                            "case_id": "amusingmarmoset"
+                        },
+                        "ACC13778A3_dnamodelapply.g.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "tabix": [
+                    [
+                        {
+                            "id": "amusingmarmoset"
+                        },
+                        "amusingmarmoset_split_rmdup_info.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "vcf": [
+                    [
+                        {
+                            "id": "amusingmarmoset"
+                        },
+                        "amusingmarmoset_split_rmdup_info.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-14T10:46:14.09078559",
+        "meta": {
+            "nf-test": "0.9.5",
             "nextflow": "25.10.4"
         }
     },
@@ -158,7 +414,7 @@
                             "maternal": 0,
                             "case_id": "amusingmarmoset"
                         },
-                        "ACC13778A2_dnascope.g.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        "ACC13778A2_dnamodelapply.g.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "1": [
@@ -176,7 +432,7 @@
                             "maternal": 0,
                             "case_id": "amusingmarmoset"
                         },
-                        "ACC13778A2_dnascope.g.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "ACC13778A2_dnamodelapply.g.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "2": [
@@ -210,7 +466,7 @@
                             "maternal": 0,
                             "case_id": "amusingmarmoset"
                         },
-                        "ACC13778A2_dnascope.g.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        "ACC13778A2_dnamodelapply.g.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "gvcf_tbi": [
@@ -228,7 +484,7 @@
                             "maternal": 0,
                             "case_id": "amusingmarmoset"
                         },
-                        "ACC13778A2_dnascope.g.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "ACC13778A2_dnamodelapply.g.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "tabix": [
@@ -249,10 +505,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-08-24T09:44:32.893853417",
+        "timestamp": "2026-12-14T10:45:41.617958497",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "25.10.4"
         }
     }
 }
